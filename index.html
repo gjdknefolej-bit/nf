@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القيادة العليا: حرب النفط والسيادة</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --panel: #121b26;
+      --panel-2: #182534;
+      --border: #26384d;
+      --text: #e6edf3;
+      --muted: #8fa3b8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0d151f;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .stat-pill b { color: var(--accent); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: var(--accent); color: #111; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .country-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #14202d;
+      position: relative;
+    }
+    .country-card.owned { border-color: var(--green); background: #0f2922; }
+    .country-card.enemy { border-color: #4b252b; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .badge-green { background: var(--green); color: #fff; }
+    .badge-red { background: var(--red); color: #fff; }
+
+    /* Battle Arena */
+    #battleModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.92);
+      z-index: 50;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    #battleModal.open { display: flex; align-items: center; justify-content: center; }
+    .battle-box {
+      width: 100%;
+      max-width: 900px;
+      background: var(--panel);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .battle-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #battleCanvas {
+      width: 100%;
+      height: 400px;
+      background: #1b2a1f;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .controls-hint {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .log-box {
+      margin-top: 12px;
+      background: #0d151f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.85rem;
+      max-height: 110px;
+      overflow-y: auto;
+      color: #c9d6e2;
+    }
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">⚔️ القيادة العليا: حرب النفط والسيادة</div>
+  <div class="stats">
+    <div class="stat-pill">💰 الأموال: <b id="moneyEl">0</b>$</div>
+    <div class="stat-pill">🛢️ النفط: <b id="oilEl">0</b> برميل</div>
+    <div class="stat-pill">📈 سعر البرميل: <b id="oilPriceEl">0</b>$</div>
+    <div class="stat-pill">💪 قوة الجيش: <b id="powerEl">0</b></div>
+    <div class="stat-pill">🎖️ الرتبة: <b id="rankEl">ملازم</b></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('map')">🗺️ الخريطة والغزو</button>
+    <button class="tab-btn" onclick="openTab('oil')">🛢️ النفط والاقتصاد</button>
+    <button class="tab-btn" onclick="openTab('arsenal')">🚀 الترسانة والأسلحة</button>
+    <button class="tab-btn" onclick="openTab('mercs')">🕵️ المرتزقة والقيادة</button>
+  </div>
+
+  <!-- Map Tab -->
+  <div id="tab-map" class="panel active">
+    <h2 style="margin-top:0">خريطة الدول والسيطرة الإقليمية</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">اختر دولة مجاورة لشن الهجوم عليها واحتلالها لزيادة إنتاجك من النفط وأرباحك.</p>
+    <div id="mapGrid" class="map-grid"></div>
+    <div class="log-box" id="logBox">مرحباً أيها القائد! ابدأ ببيع النفط وبناء جيشك ثم اهجم على الدول المجاورة.</div>
+  </div>
+
+  <!-- Oil Tab -->
+  <div id="tab-oil" class="panel">
+    <h2 style="margin-top:0">إدارة النفط والاقتصاد الوطني</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>💵 بيع النفط في السوق العالمية</h3>
+        <p>السعر يتغير كل بضع ثوانٍ. راقب السعر وبيع عندما يكون مرتفعاً!</p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="sellOil(100)">بيع 100</button>
+          <button class="btn btn-gold" onclick="sellOil(500)">بيع 500</button>
+          <button class="btn btn-green" onclick="sellOil('all')">بيع الكل</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🏗️ تطوير حقول النفط</h3>
+        <p>المستوى الحالي: <b id="oilLevelEl">1</b> | الإنتاج: <b id="oilRateEl">25</b> برميل/ثانية</p>
+        <button class="btn btn-blue" onclick="upgradeOil()">تطوير الحقول (<span id="oilUpgradeCostEl">1000</span>$)</button>
+      </div>
+      <div class="card">
+        <h3>🛡️ منظومة الدفاع الجوي</h3>
+        <p>المستوى الحالي: <b id="defLevelEl">1</b> | تزيد قوة جيشك الدفاعية</p>
+        <button class="btn btn-blue" onclick="upgradeDef()">تطوير الدفاع (<span id="defUpgradeCostEl">1500</span>$)</button>
+      </div>
+      <div class="card">
+        <h3>💾 إدارة الحفظ</h3>
+        <p>يتم حفظ تقدمك تلقائياً في المتصفح.</p>
+        <button class="btn btn-red" onclick="resetGame()">إعادة ضبط اللعبة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arsenal Tab -->
+  <div id="tab-arsenal" class="panel">
+    <h2 style="margin-top:0">الترسانة العسكرية وتطوير الأسلحة</h2>
+    <div class="sub-tabs">
+      <button class="tab-btn active" onclick="filterArsenal('all', this)">الكل</button>
+      <button class="tab-btn" onclick="filterArsenal('air', this)">✈️ الطائرات الحربية</button>
+      <button class="tab-btn" onclick="filterArsenal('drone', this)">🛸 الطائرات المسيرة</button>
+      <button class="tab-btn" onclick="filterArsenal('fpv', this)">⚡ درونات الفي بي إن (FPV/VPN)</button>
+      <button class="tab-btn" onclick="filterArsenal('ground', this)">🛡️ الدبابات والمدرعات</button>
+    </div>
+    <div id="arsenalGrid" class="grid"></div>
+  </div>
+
+  <!-- Mercs & Command Tab -->
+  <div id="tab-mercs" class="panel">
+    <h2 style="margin-top:0">المرتزقة والقيادة العسكرية والرتب</h2>
+    <div class="grid" id="mercGrid"></div>
+    <div class="card" style="margin-top:12px;">
+      <h3>🎖️ ترقية الرتبة والقيادة العليا</h3>
+      <p>الترقية تضاعف قوة الجيش بنسبة +15% لكل مستوى قيادة. المستوى الحالي: <b id="cmdLevelEl">1</b></p>
+      <button class="btn btn-purple" onclick="upgradeCommand()">تدريب وتطوير القيادة (<span id="cmdCostEl">2500</span>$)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Battle Modal -->
+<div id="battleModal">
+  <div class="battle-box">
+    <div class="battle-hud">
+      <div>⚔️ معركة احتلال: <b id="battleTargetName" style="color:var(--accent)">-</b></div>
+      <div>❤️ صحة العدو: <b id="enemyHpEl" style="color:var(--red)">100%</b></div>
+      <div>🛡️ صحة جيشك: <b id="playerHpEl" style="color:var(--green)">100%</b></div>
+      <button class="btn btn-red" onclick="endBattle(false, true)">انسحاب</button>
+    </div>
+
+    <div class="mode-bar">
+      <button class="btn btn-gold" onclick="setBattleMode('vehicle')">🚙 قيادة السيارة/المدرعة</button>
+      <button class="btn btn-blue" onclick="setBattleMode('fpv')">⚡ درونات الفي بي إن (FPV)</button>
+      <button class="btn btn-green" onclick="setBattleMode('air')">✈️ الطيران المسير/الجوي</button>
+      <button class="btn btn-purple" id="vortexBtn" onclick="triggerVortex()">🌀 هجوم الدوامة (جاهز)</button>
+    </div>
+
+    <canvas id="battleCanvas" width="860" height="400"></canvas>
+
+    <div class="controls-hint">
+      <span id="modeHint">الوضع الحالي: قيادة المدرعة — تحرك بالأسهم/WASD وأطلق النار بالضغط أو Space.</span>
+      <span>استخدم زر <b>هجوم الدوامة</b> أو اضغط حرف <b>E</b> لسحب وتدمير الأعداء!</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const defaultState = {
+    money: 5000,
+    oil: 800,
+    oilPrice: 12,
+    oilLevel: 1,
+    defLevel: 1,
+    cmdLevel: 1,
+    vortexCooldown: 0,
+    countries: [
+      { id: 0, name: "جمهورية المقر", owned: true, power: 100, oilBonus: 20, reward: 0 },
+      { id: 1, name: "وادي الصحراء", owned: false, power: 180, oilBonus: 18, reward: 4000 },
+      { id: 2, name: "ساحل الشرق", owned: false, power: 350, oilBonus: 28, reward: 8000 },
+      { id: 3, name: "جبال الشمال", owned: false, power: 600, oilBonus: 35, reward: 14000 },
+      { id: 4, name: "إمبراطورية النفط", owned: false, power: 950, oilBonus: 55, reward: 22000 },
+      { id: 5, name: "تحالف الجنوب", owned: false, power: 1400, oilBonus: 70, reward: 35000 },
+      { id: 6, name: "القوة العظمى", owned: false, power: 2200, oilBonus: 110, reward: 60000 }
+    ],
+    units: [
+      { id: "car", cat: "ground", name: "سيارة مدرعة سريعة", desc: "سريعة المناورة ومناسبة للتحكم المباشر.", count: 1, level: 1, power: 30, cost: 800, upgCost: 1200 },
+      { id: "tank", cat: "ground", name: "دبابة قتال رئيسية", desc: "دروع ثقيلة وقوة نارية عالية.", count: 1, level: 1, power: 75, cost: 2000, upgCost: 2600 },
+      { id: "fpv", cat: "fpv", name: "درون في بي إن (FPV/VPN)", desc: "مشفّر وسريع لضرب الدبابات بدقة عالية.", count: 2, level: 1, power: 40, cost: 900, upgCost: 1300 },
+      { id: "drone", cat: "drone", name: "طائرة مسيرة قتالية", desc: "هجمات جوية متواصلة وتغطية للجيش.", count: 1, level: 1, power: 85, cost: 2200, upgCost: 3000 },
+      { id: "jet", cat: "air", name: "مقاتلة حربية شبحية", desc: "سيطرة جوية وضربات صاروخية مدمرة.", count: 0, level: 1, power: 180, cost: 5000, upgCost: 6500 },
+      { id: "bomber", cat: "air", name: "قاذفة استراتيجية", desc: "تمحو مواقع العدو في ساحة المعركة.", count: 0, level: 1, power: 300, cost: 8500, upgCost: 10000 }
+    ],
+    mercs: [
+      { id: "m1", name: "كتيبة الصاعقة", desc: "مرتزقة محترفون للمعارك القريبة.", count: 0, power: 60, cost: 1500 },
+      { id: "m2", name: "فيلق القناصة", desc: "يرفع دقة الهجمات ويقلل خسائر الجيش.", count: 0, power: 120, cost: 3200 },
+      { id: "m3", name: "وحدة الحرب السيبرانية", desc: "تعطل أنظمة العدو وتقوي درونات الفي بي إن.", count: 0, power: 210, cost: 5500 }
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem("supremeCmdSave")) || defaultState;
+  let currentArsenalFilter = "all";
+
+  function saveState() {
+    localStorage.setItem("supremeCmdSave", JSON.stringify(state));
+  }
+
+  function addLog(msg) {
+    const box = document.getElementById("logBox");
+    const line = document.createElement("div");
+    line.textContent = "• " + msg;
+    box.prepend(line);
+  }
+
+  function calcTotalPower() {
+    let p = 0;
+    state.units.forEach(u => p += u.count * u.power * (1 + (u.level - 1) * 0.35));
+    state.mercs.forEach(m => p += m.count * m.power);
+    p += state.defLevel * 35;
+    p *= (1 + (state.cmdLevel - 1) * 0.15);
+    return Math.round(p);
+  }
+
+  function getRank() {
+    const lvl = state.cmdLevel;
+    if (lvl >= 10) return "مشير أعلى";
+    if (lvl >= 7) return "فريق أول";
+    if (lvl >= 5) return "لواء ركن";
+    if (lvl >= 3) return "عقيد";
+    return "نقيب";
+  }
+
+  function getOilRate() {
+    const ownedBonus = state.countries.filter(c => c.owned).reduce((s, c) => s + c.oilBonus, 0);
+    return Math.round(ownedBonus * (1 + (state.oilLevel - 1) * 0.4));
+  }
+
+  function renderUI() {
+    document.getElementById("moneyEl").textContent = Math.floor(state.money).toLocaleString();
+    document.getElementById("oilEl").textContent = Math.floor(state.oil).toLocaleString();
+    document.getElementById("oilPriceEl").textContent = state.oilPrice;
+    document.getElementById("powerEl").textContent = calcTotalPower().toLocaleString();
+    document.getElementById("rankEl").textContent = getRank();
+
+    document.getElementById("oilLevelEl").textContent = state.oilLevel;
+    document.getElementById("oilRateEl").textContent = getOilRate();
+    document.getElementById("oilUpgradeCostEl").textContent = Math.round(1000 * Math.pow(1.6, state.oilLevel - 1)).toLocaleString();
+    document.getElementById("defLevelEl").textContent = state.defLevel;
+    document.getElementById("defUpgradeCostEl").textContent = Math.round(1500 * Math.pow(1.6, state.defLevel - 1)).toLocaleString();
+    document.getElementById("cmdLevelEl").textContent = state.cmdLevel;
+    document.getElementById("cmdCostEl").textContent = Math.round(2500 * Math.pow(1.7, state.cmdLevel - 1)).toLocaleString();
+
+    renderMap();
+    renderArsenal();
+    renderMercs();
+  }
+
+  function openTab(name) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.add("active");
+    document.querySelectorAll(".tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    event.target.classList.add("active");
+  }
+
+  function renderMap() {
+    const grid = document.getElementById("mapGrid");
+    grid.innerHTML = "";
+    state.countries.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "country-card " + (c.owned ? "owned" : "enemy");
+      div.innerHTML = `
+        <span class="badge ${c.owned ? 'badge-green' : 'badge-red'}">${c.owned ? 'تحت سيطرتك' : 'دولة معادية'}</span>
+        <h3 style="margin:6px 0">${c.name}</h3>
+        <p style="margin:4px 0; font-size:0.85rem; color:var(--muted)">قوة العدو: <b>${c.power}</b></p>
+        <p style="margin:4px 0; font-size:0.85rem; color:var(--muted)">نفط إضافي: <b>+${c.oilBonus}/ث</b></p>
+        ${!c.owned ? `<p style="margin:4px 0 10px; font-size:0.85rem; color:var(--accent)">غنيمة الفتح: <b>${c.reward.toLocaleString()}$</b></p>
+        <button class="btn btn-red" style="width:100%" onclick="startBattle(${c.id})">⚔️ شن الهجوم</button>` : `<button class="btn btn-green" style="width:100%" disabled>✔ محتلة</button>`}
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function filterArsenal(cat, btn) {
+    currentArsenalFilter = cat;
+    btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderArsenal();
+  }
+
+  function renderArsenal() {
+    const grid = document.getElementById("arsenalGrid");
+    grid.innerHTML = "";
+    state.units
+      .filter(u => currentArsenalFilter === "all" || u.cat === currentArsenalFilter)
+      .forEach(u => {
+        const upgCost = Math.round(u.upgCost * Math.pow(1.5, u.level - 1));
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <div>
+            <h3>${u.name} <span style="color:var(--accent)">Lv.${u.level}</span></h3>
+            <p>${u.desc}</p>
+            <p style="margin-top:6px">العدد: <b>${u.count}</b> | القوة/وحدة: <b>${Math.round(u.power * (1 + (u.level - 1) * 0.35))}</b></p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="buyUnit('${u.id}')">شراء (${u.cost.toLocaleString()}$)</button>
+            <button class="btn btn-blue" onclick="upgradeUnit('${u.id}')">تطوير (${upgCost.toLocaleString()}$)</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+  }
+
+  function renderMercs() {
+    const grid = document.getElementById("mercGrid");
+    grid.innerHTML = "";
+    state.mercs.forEach(m => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <div>
+          <h3>${m.name}</h3>
+          <p>${m.desc}</p>
+          <p style="margin-top:6px">العدد: <b>${m.count}</b> | القوة: <b>+${m.power}</b></p>
+        </div>
+        <button class="btn btn-green" onclick="buyMerc('${m.id}')">تجنيد (${m.cost.toLocaleString()}$)</button>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function sellOil(amount) {
+    const qty = amount === "all" ? Math.floor(state.oil) : Math.min(amount, Math.floor(state.oil));
+    if (qty <= 0) return;
+    const profit = qty * state.oilPrice;
+    state.oil -= qty;
+    state.money += profit;
+    addLog(`بعت ${qty} برميل نفط بسعر ${state.oilPrice}$ وربحت ${profit.toLocaleString()}$.`);
+    saveState(); renderUI();
+  }
+
+  function upgradeOil() {
+    const cost = Math.round(1000 * Math.pow(1.6, state.oilLevel - 1));
+    if (state.money < cost) return;
+    state.money -= cost; state.oilLevel++;
+    addLog(`تم تطوير حقول النفط إلى المستوى ${state.oilLevel}!`);
+    saveState(); renderUI();
+  }
+
+  function upgradeDef() {
+    const cost = Math.round(1500 * Math.pow(1.6, state.defLevel - 1));
+    if (state.money < cost) return;
+    state.money -= cost; state.defLevel++;
+    addLog(`تم تطوير الدفاع الجوي إلى المستوى ${state.defLevel}!`);
+    saveState(); renderUI();
+  }
+
+  function upgradeCommand() {
+    const cost = Math.round(2500 * Math.pow(1.7, state.cmdLevel - 1));
+    if (state.money < cost) return;
+    state.money -= cost; state.cmdLevel++;
+    addLog(`تمت ترقيتك إلى رتبة ${getRank()}!`);
+    saveState(); renderUI();
+  }
+
+  function buyUnit(id) {
+    const u = state.units.find(x => x.id === id);
+    if (state.money < u.cost) return;
+    state.money -= u.cost; u.count++;
+    addLog(`اشتريت ${u.name}.`);
+    saveState(); renderUI();
+  }
+
+  function upgradeUnit(id) {
+    const u = state.units.find(x => x.id === id);
+    const cost = Math.round(u.upgCost * Math.pow(1.5, u.level - 1));
+    if (state.money < cost) return;
+    state.money -= cost; u.level++;
+    addLog(`طوّرت ${u.name} إلى المستوى ${u.level}.`);
+    saveState(); renderUI();
+  }
+
+  function buyMerc(id) {
+    const m = state.mercs.find(x => x.id === id);
+    if (state.money < m.cost) return;
+    state.money -= m.cost; m.count++;
+    addLog(`تم تجنيد ${m.name}.`);
+    saveState(); renderUI();
+  }
+
+  function resetGame() {
+    if (!confirm("هل أنت متأكد من مسح التقدم والبدء من جديد؟")) return;
+    localStorage.removeItem("supremeCmdSave");
+    state = JSON.parse(JSON.stringify(defaultState));
+    renderUI();
+  }
+
+  // Economy Loop
+  setInterval(() => {
+    state.oil += getOilRate();
+    if (Math.random() < 0.35) {
+      state.oilPrice = Math.max(8, Math.min(28, state.oilPrice + Math.floor(Math.random() * 5) - 2));
+    }
+    if (state.vortexCooldown > 0) state.vortexCooldown = Math.max(0, state.vortexCooldown - 1);
+    updateVortexButton();
+    document.getElementById("moneyEl").textContent = Math.floor(state.money).toLocaleString();
+    document.getElementById("oilEl").textContent = Math.floor(state.oil).toLocaleString();
+    document.getElementById("oilPriceEl").textContent = state.oilPrice;
+    saveState();
+  }, 1000);
+
+  // ================= BATTLE SYSTEM =================
+  const canvas = document.getElementById("battleCanvas");
+  const ctx = canvas.getContext("2d");
+  let battleActive = false;
+  let battleMode = "vehicle"; // vehicle | fpv | air
+  let targetCountry = null;
+  let enemyHp = 100, enemyMaxHp = 100;
+  let playerHp = 100, playerMaxHp = 100;
+  let enemies = [];
+  let bullets = [];
+  let explosions = [];
+  let vortex = null;
+  let keys = {};
+  let player = { x: 100, y: 200, vx: 0, vy: 0, angle: 0 };
+
+  window.addEventListener("keydown", e => {
+    keys[e.key.toLowerCase()] = true;
+    if (battleActive && e.key === " ") { e.preventDefault(); firePlayerWeapon(); }
+    if (battleActive && e.key.toLowerCase() === "e") triggerVortex();
+  });
+  window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+
+  canvas.addEventListener("pointerdown", e => {
+    if (!battleActive) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+    if (battleMode === "vehicle") {
+      player.angle = Math.atan2(my - player.y, mx - player.x);
+      firePlayerWeapon(mx, my);
+    } else if (battleMode === "fpv") {
+      spawnExplosion(mx, my, 48, "#f59e0b");
+      damageArea(mx, my, 55, getHitDamage() * 1.4);
+    } else {
+      spawnExplosion(mx, my, 75, "#3b82f6");
+      damageArea(mx, my, 85, getHitDamage() * 1.8);
+    }
+  });
+
+  function getHitDamage() {
+    return 10 + calcTotalPower() * 0.04;
+  }
+
+  function setBattleMode(mode) {
+    battleMode = mode;
+    const hint = document.getElementById("modeHint");
+    if (mode === "vehicle") hint.textContent = "الوضع الحالي: قيادة السيارة/المدرعة — تحرك بالأسهم/WASD وأطلق النار بالضغط أو Space.";
+    if (mode === "fpv") hint.textContent = "الوضع الحالي: درونات الفي بي إن (FPV) — اضغط على أي دبابة لتوجيه الدرون وتفجيرها!";
+    if (mode === "air") hint.textContent = "الوضع الحالي: الطيران المسير/الجوي — اضغط على ساحة المعركة لتنفيذ قصف جوي واسع.";
+  }
+
+  function updateVortexButton() {
+    const btn = document.getElementById("vortexBtn");
+    if (!btn) return;
+    if (state.vortexCooldown > 0) {
+      btn.disabled = true;
+      btn.textContent = `🌀 الدوامة (${state.vortexCooldown}ث)`;
+    } else {
+      btn.disabled = false;
+      btn.textContent = "🌀 هجوم الدوامة (جاهز)";
+    }
+  }
+
+  function triggerVortex() {
+    if (!battleActive || state.vortexCooldown > 0) return;
+    state.vortexCooldown = 8;
+    vortex = {
+      x: canvas.width * 0.65,
+      y: canvas.height * 0.5,
+      radius: 15,
+      maxRadius: 150,
+      life: 140,
+      angle: 0
+    };
+    updateVortexButton();
+    addLog("تم إطلاق هجوم الدوامة المدمر في ساحة المعركة!");
+  }
+
+  function startBattle(countryId) {
+    targetCountry = state.countries.find(c => c.id === countryId);
+    if (!targetCountry) return;
+
+    enemyMaxHp = targetCountry.power;
+    enemyHp = enemyMaxHp;
+    playerMaxHp = Math.max(200, calcTotalPower() * 1.2);
+    playerHp = playerMaxHp;
+
+    player = { x: 110, y: canvas.height / 2, angle: 0 };
+    bullets = [];
+    explosions = [];
+    vortex = null;
+    enemies = [];
+
+    for (let i = 0; i < 8; i++) {
+      enemies.push({
+        x: 480 + Math.random() * 340,
+        y: 50 + Math.random() * (canvas.height - 100),
+        vx: -0.35 - Math.random() * 0.35,
+        hp: 40 + targetCountry.power * 0.08
+      });
+    }
+
+    battleActive = true;
+    document.getElementById("battleTargetName").textContent = targetCountry.name;
+    document.getElementById("battleModal").classList.add("open");
+    setBattleMode("vehicle");
+    requestAnimationFrame(battleLoop);
+  }
+
+  function firePlayerWeapon(tx, ty) {
+    const angle = tx !== undefined ? Math.atan2(ty - player.y, tx - player.x) : player.angle;
+    bullets.push({
+      x: player.x + Math.cos(angle) * 20,
+      y: player.y + Math.sin(angle) * 20,
+      vx: Math.cos(angle) * 9,
+      vy: Math.sin(angle) * 9,
+      dmg: getHitDamage()
+    });
+  }
+
+  function spawnExplosion(x, y, maxR, color) {
+    explosions.push({ x, y, r: 6, maxR, color, alpha: 1 });
+  }
+
+  function damageArea(x, y, radius, dmg) {
+    enemyHp = Math.max(0, enemyHp - dmg * 0.55);
+    enemies.forEach(en => {
+      const dist = Math.hypot(en.x - x, en.y - y);
+      if (dist < radius) {
+        en.hp -= dmg;
+        if (en.hp <= 0) {
+          en.x = canvas.width - 30 - Math.random() * 40;
+          en.y = 40 + Math.random() * (canvas.height - 80);
+          en.hp = 40 + targetCountry.power * 0.08;
+        }
+      }
+    });
+  }
+
+  function battleLoop() {
+    if (!battleActive) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Tactical grid background
+    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < canvas.width; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+    }
+    for (let y = 0; y < canvas.height; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+    }
+
+    // Player Vehicle Movement
+    const speed = 4.2;
+    if (battleMode === "vehicle") {
+      if (keys["arrowup"] || keys["w"]) player.y -= speed;
+      if (keys["arrowdown"] || keys["s"]) player.y += speed;
+      if (keys["arrowleft"] || keys["a"]) { player.x -= speed; player.angle = Math.PI; }
+      if (keys["arrowright"] || keys["d"]) { player.x += speed; player.angle = 0; }
+      player.x = Math.max(25, Math.min(canvas.width - 25, player.x));
+      player.y = Math.max(25, Math.min(canvas.height - 25, player.y));
+    }
+
+    // Draw Player Armored Vehicle
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.rotate(player.angle);
+    ctx.fillStyle = "#10b981";
+    ctx.fillRect(-18, -12, 36, 24);
+    ctx.fillStyle = "#065f46";
+    ctx.fillRect(-8, -8, 16, 16);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(6, -3, 18, 6);
+    ctx.restore();
+
+    // Update & Draw Vortex
+    if (vortex) {
+      vortex.life--;
+      vortex.angle += 0.25;
+      if (vortex.radius < vortex.maxRadius) vortex.radius += 3;
+
+      ctx.save();
+      ctx.translate(vortex.x, vortex.y);
+      ctx.rotate(vortex.angle);
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.arc(0, 0, vortex.radius * (0.25 + i * 0.22), 0, Math.PI * 1.4);
+        ctx.strokeStyle = i % 2 === 0 ? "#a855f7" : "#38bdf8";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Pull enemies in and deal heavy damage
+      enemies.forEach(en => {
+        const dx = vortex.x - en.x;
+        const dy = vortex.y - en.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < vortex.radius + 70) {
+          en.x += (dx / dist) * 3.5;
+          en.y += (dy / dist) * 3.5;
+          en.hp -= 1.2;
+          enemyHp = Math.max(0, enemyHp - 0.14);
+        }
+      });
+
+      if (vortex.life <= 0) vortex = null;
+    }
+
+    // Update & Draw Bullets
+    bullets.forEach((b, i) => {
+      b.x += b.vx; b.y += b.vy;
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill();
+
+      enemies.forEach(en => {
+        if (Math.hypot(b.x - en.x, b.y - en.y) < 22) {
+          spawnExplosion(b.x, b.y, 26, "#f97316");
+          damageArea(b.x, b.y, 28, b.dmg);
+          bullets.splice(i, 1);
+        }
+      });
+    });
+    bullets = bullets.filter(b => b.x > 0 && b.x < canvas.width && b.y > 0 && b.y < canvas.height);
+
+    // Update & Draw Enemies
+    enemies.forEach(en => {
+      en.x += en.vx;
+      if (en.x < 30) {
+        en.x = canvas.width - 30;
+        playerHp -= targetCountry.power * 0.04;
+      }
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(en.x - 14, en.y - 10, 28, 20);
+      ctx.fillStyle = "#991b1b";
+      ctx.fillRect(en.x - 20, en.y - 3, 14, 6);
+    });
+
+    // Friendly auto-support damage
+    enemyHp = Math.max(0, enemyHp - (calcTotalPower() * 0.0022));
+    playerHp = Math.max(0, playerHp - (targetCountry.power * 0.0025));
+
+    // Explosions
+    explosions.forEach((ex, i) => {
+      ex.r += 3; ex.alpha -= 0.06;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ex.alpha);
+      ctx.fillStyle = ex.color;
+      ctx.beginPath(); ctx.arc(ex.x, ex.y, ex.r, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      if (ex.alpha <= 0) explosions.splice(i, 1);
+    });
+
+    document.getElementById("enemyHpEl").textContent = Math.ceil((enemyHp / enemyMaxHp) * 100) + "%";
+    document.getElementById("playerHpEl").textContent = Math.ceil((playerHp / playerMaxHp) * 100) + "%";
+
+    if (enemyHp <= 0) return endBattle(true, false);
+    if (playerHp <= 0) return endBattle(false, false);
+
+    requestAnimationFrame(battleLoop);
+  }
+
+  function endBattle(won, retreated) {
+    battleActive = false;
+    document.getElementById("battleModal").classList.remove("open");
+    if (won && targetCountry) {
+      targetCountry.owned = true;
+      state.money += targetCountry.reward;
+      addLog(`🎉 انتصرت واحتليت ${targetCountry.name}! حصلت على غنيمة ${targetCountry.reward.toLocaleString()}$.`);
+    } else if (retreated) {
+      addLog(`انسحبت من معركة ${targetCountry.name}. طوّر جيشك وحاول مجدداً!`);
+    } else {
+      addLog(`هزيمة في ${targetCountry.name}! عزز ترسانتك العسكرية.`);
+    }
+    saveState();
+    renderUI();
+  }
+
+  renderUI();
+</script>
+</body>
+</html>
