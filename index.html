@@ -2,218 +2,369 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>القيادة العليا 3D: حرب النفط والسيادة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>القيادة العليا 3D: أطلس الـ 100 دولة والتحالفات</title>
   <style>
     :root {
-      --bg: #0b1117;
-      --panel: #121b26;
-      --panel-2: #182534;
-      --border: #26384d;
+      --bg: #090f16;
+      --panel: #111b27;
+      --panel-2: #172434;
+      --border: #273b52;
       --text: #e6edf3;
-      --muted: #8fa3b8;
+      --muted: #93a8be;
       --accent: #f59e0b;
       --green: #10b981;
       --red: #ef4444;
       --blue: #3b82f6;
       --purple: #a855f7;
+      --cyan: #06b6d4;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+
     header {
-      background: #0d151f; border-bottom: 1px solid var(--border);
-      padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      position: sticky; top: 0; z-index: 20;
+      background: #0b131c; border-bottom: 1px solid var(--border);
+      padding: 9px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      position: sticky; top: 0; z-index: 30;
     }
-    .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; }
-    .stat-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; }
+    .brand { font-size: 1.04rem; font-weight: 800; color: var(--accent); }
+    .stats { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.78rem; }
+    .stat-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; }
     .stat-pill b { color: var(--accent); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 12px; }
+
+    .president-banner {
+      background: linear-gradient(135deg, #162538, #0e1824);
+      border: 1px solid var(--accent); border-radius: 14px; padding: 12px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .president-banner h1 { margin: 0 0 3px; font-size: 1.1rem; color: var(--accent); }
+    .president-banner p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tab-btn {
       background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 700;
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
     }
     .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #111; border-color: var(--accent); }
-    .panel { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+
+    .panel { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
     .card {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
     }
-    .btn { border: none; border-radius: 8px; padding: 9px 12px; font-weight: 700; cursor: pointer; }
+    .btn { border: none; border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-gold { background: var(--accent); color: #111; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
-    .country-card { border: 2px solid var(--border); border-radius: 12px; padding: 14px; background: #14202d; }
-    .country-card.owned { border-color: var(--green); background: #0f2922; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; }
-    .badge-green { background: var(--green); color: #fff; }
-    .badge-red { background: var(--red); color: #fff; }
-    .log-box {
-      margin-top: 12px; background: #0d151f; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; font-size: 0.85rem; max-height: 110px; overflow-y: auto; color: #c9d6e2;
+    .btn-cyan { background: var(--cyan); color: #06121a; }
+
+    /* 100-Nation Atlas Map */
+    .map-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .map-toolbar input, .map-toolbar select {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.85rem;
+    }
+    .atlas-box {
+      position: relative; width: 100%; height: 390px; border-radius: 12px;
+      border: 2px solid var(--border); overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #132c44, #071019 78%);
+    }
+    .atlas-dot {
+      position: absolute; width: 11px; height: 11px; border-radius: 50%;
+      transform: translate(-50%, -50%); cursor: pointer; border: 1.5px solid rgba(255,255,255,0.75);
+      transition: transform 0.12s;
+    }
+    .atlas-dot:hover { transform: translate(-50%, -50%) scale(1.7); z-index: 8; }
+    .atlas-dot.owned { background: var(--green); }
+    .atlas-dot.ally { background: var(--cyan); }
+    .atlas-dot.bloc { background: var(--red); }
+    .atlas-dot.neutral { background: #94a3b8; }
+    .atlas-dot.selected { outline: 3px solid var(--accent); z-index: 10; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    .legend span i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 5px; vertical-align: middle; }
+
+    .target-drawer {
+      margin-top: 10px; background: #0c1520; border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    /* 3D Battle Modal */
-    #battleModal {
-      display: none; position: fixed; inset: 0; background: rgba(5, 8, 12, 0.94); z-index: 50; padding: 12px;
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    .badge-green { background: var(--green); color: #fff; }
+    .badge-red { background: var(--red); color: #fff; }
+    .badge-cyan { background: var(--cyan); color: #05131a; }
+
+    .log-box {
+      margin-top: 10px; background: #0c141d; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px; font-size: 0.82rem; max-height: 125px; overflow-y: auto; color: #c9d6e2;
     }
-    #battleModal.open { display: flex; align-items: center; justify-content: center; }
-    .battle-box {
-      width: 100%; max-width: 1020px; background: var(--panel); border: 2px solid var(--accent);
-      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+
+    /* 3D World Modal */
+    #worldModal {
+      display: none; position: fixed; inset: 0; background: rgba(4, 7, 11, 0.96);
+      z-index: 60; padding: 8px; overflow-y: auto;
     }
-    .battle-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; }
+    #worldModal.open { display: flex; align-items: center; justify-content: center; }
+    .world-box {
+      width: 100%; max-width: 1120px; background: var(--panel); border: 2px solid var(--accent);
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .world-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.86rem; }
     .mode-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-    #sceneWrap { width: 100%; height: 470px; border-radius: 10px; overflow: hidden; border: 2px solid var(--border); position: relative; }
-    .controls-hint { font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    #sceneWrap {
+      width: 100%; height: 410px; border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--border); position: relative; background: #0f1722;
+    }
+    #radarCanvas {
+      position: absolute; top: 10px; left: 10px; width: 112px; height: 112px;
+      border-radius: 50%; border: 2px solid rgba(245,158,11,0.85); background: rgba(10,18,26,0.75);
+      pointer-events: none;
+    }
+    .crosshair { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+    .crosshair::before, .crosshair::after { content: ""; position: absolute; background: rgba(255,255,255,0.6); }
+    .crosshair::before { width: 18px; height: 2px; }
+    .crosshair::after { width: 2px; height: 18px; }
+
+    .mobile-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .touch-pad { display: grid; grid-template-columns: repeat(3, 54px); gap: 5px; direction: ltr; }
+    .touch-btn {
+      height: 46px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-weight: 800; font-size: 1rem;
+      touch-action: none; user-select: none;
+    }
+    .touch-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; justify-content: flex-end; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">⚔️ القيادة العليا 3D: حرب النفط والسيادة</div>
+  <div class="brand">🌍 القيادة العليا 3D: أطلس الـ 100 دولة</div>
   <div class="stats">
-    <div class="stat-pill">💰 الأموال: <b id="moneyEl">0</b>$</div>
+    <div class="stat-pill">💰 المال: <b id="moneyEl">0</b>$</div>
     <div class="stat-pill">🛢️ النفط: <b id="oilEl">0</b></div>
-    <div class="stat-pill">📈 السعر: <b id="oilPriceEl">0</b>$</div>
+    <div class="stat-pill">💧 الماء: <b id="waterEl">0</b></div>
+    <div class="stat-pill">🌾 الغذاء: <b id="foodEl">0</b></div>
+    <div class="stat-pill">📦 المؤونة: <b id="supplyEl">0</b></div>
+    <div class="stat-pill">😊 الرضا: <b id="moraleEl">100</b>%</div>
+    <div class="stat-pill">🗺️ السيطرة: <b id="ownedCountEl">1</b>/100</div>
     <div class="stat-pill">💪 القوة: <b id="powerEl">0</b></div>
-    <div class="stat-pill">🎖️ الرتبة: <b id="rankEl">نقيب</b></div>
   </div>
 </header>
 
 <div class="container">
+  <div class="president-banner">
+    <div>
+      <h1>غرفة عمليات الرئيس — التحالفات والغزو العالمي</h1>
+      <p id="presidentStatus">اختر دولة من الـ 100 دولة على الأطلس، راقب التحالفات بالأقمار الصناعية، أو ادخل معسكرك 3D.</p>
+    </div>
+    <div style="display:flex; gap:7px; flex-wrap:wrap;">
+      <button class="btn btn-green" onclick="openCamp3D()">🏙️ المعسكر والمدينة 3D</button>
+      <button class="btn btn-cyan" onclick="runSatelliteScan()">🛰️ مسح أقمار صناعية</button>
+      <button class="btn btn-red" id="quickAttackBtn" onclick="attackSelected()">⚔️ هجوم على الدولة</button>
+    </div>
+  </div>
+
   <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('map', this)">🗺️ الخريطة والغزو</button>
-    <button class="tab-btn" onclick="openTab('oil', this)">🛢️ النفط والاقتصاد</button>
-    <button class="tab-btn" onclick="openTab('arsenal', this)">🚀 الترسانة</button>
-    <button class="tab-btn" onclick="openTab('mercs', this)">🕵️ المرتزقة والقيادة</button>
+    <button class="tab-btn active" onclick="openTab('atlas', this)">🗺️ أطلس 100 دولة</button>
+    <button class="tab-btn" onclick="openTab('alliances', this)">🤝 التحالفات والحروب</button>
+    <button class="tab-btn" onclick="openTab('resources', this)">🌾 الموارد والمؤونة</button>
+    <button class="tab-btn" onclick="openTab('intel', this)">🛰️ الأقمار والجواسيس</button>
+    <button class="tab-btn" onclick="openTab('arsenal', this)">🚀 الترسانة والمرتزقة</button>
   </div>
 
-  <div id="tab-map" class="panel active">
-    <h2 style="margin-top:0">خريطة الدول</h2>
-    <div id="mapGrid" class="grid"></div>
-    <div class="log-box" id="logBox">مرحباً أيها القائد! بع النفط، طوّر جيشك، ثم ادخل معركة 3D.</div>
+  <!-- 100 Nations Atlas -->
+  <div id="tab-atlas" class="panel active">
+    <div class="map-toolbar">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <input id="searchNation" placeholder="ابحث عن دولة..." oninput="renderAtlasDots()" />
+        <select id="filterRelation" onchange="renderAtlasDots()">
+          <option value="all">الكل (100)</option>
+          <option value="owned">دولي المحتلة</option>
+          <option value="ally">حلفائي</option>
+          <option value="bloc">تحالفات معادية</option>
+          <option value="neutral">محايدة</option>
+        </select>
+      </div>
+      <div style="font-size:0.84rem;color:var(--muted);">اضغط على أي نقطة في الخريطة لعرض التحالف والهجوم</div>
+    </div>
+
+    <div class="atlas-box" id="atlasBox"></div>
+
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>محتلة</span>
+      <span><i style="background:var(--cyan)"></i>حليفة</span>
+      <span><i style="background:var(--red)"></i>ضمن تحالف معادٍ</span>
+      <span><i style="background:#94a3b8"></i>محايدة</span>
+    </div>
+
+    <div class="target-drawer" id="targetDrawer"></div>
+    <div class="log-box" id="logBox">مرحباً سيادة الرئيس! تم تفعيل أطلس الـ 100 دولة ونظام التحالفات والموارد.</div>
   </div>
 
-  <div id="tab-oil" class="panel">
-    <h2 style="margin-top:0">النفط والاقتصاد</h2>
+  <!-- Alliances -->
+  <div id="tab-alliances" class="panel">
+    <h2 style="margin-top:0">التكتلات والتحالفات العالمية</h2>
+    <div class="grid" id="blocsGrid"></div>
+  </div>
+
+  <!-- Resources & Logistics -->
+  <div id="tab-resources" class="panel">
+    <h2 style="margin-top:0">الموارد الوطنية ومؤونة الجيش</h2>
     <div class="grid">
       <div class="card">
-        <h3>💵 بيع النفط</h3>
-        <p style="color:var(--muted);margin:0">السعر يتغير دورياً.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-gold" onclick="sellOil(100)">بيع 100</button>
-          <button class="btn btn-gold" onclick="sellOil(500)">بيع 500</button>
-          <button class="btn btn-green" onclick="sellOil('all')">بيع الكل</button>
-        </div>
+        <h3>🛢️ بيع النفط</h3>
+        <p style="color:var(--muted);margin:0">السعر الحالي: <b id="oilPriceEl">15</b>$/برميل</p>
+        <button class="btn btn-gold" onclick="sellOilAll()">بيع كل النفط</button>
       </div>
       <div class="card">
-        <h3>🏗️ حقول النفط</h3>
-        <p style="color:var(--muted);margin:0">المستوى: <b id="oilLevelEl">1</b> | الإنتاج: <b id="oilRateEl">20</b>/ث</p>
-        <button class="btn btn-blue" onclick="upgradeOil()">تطوير (<span id="oilUpgradeCostEl">1000</span>$)</button>
+        <h3>💧 محطات تحلية المياه والري</h3>
+        <p style="color:var(--muted);margin:0">المستوى: <b id="waterLvlEl">1</b> | يحمي رضا الشعب</p>
+        <button class="btn btn-blue" onclick="upgradeRes('water')">تطوير المياه (1800$)</button>
       </div>
       <div class="card">
-        <h3>🎖️ القيادة العليا</h3>
-        <p style="color:var(--muted);margin:0">المستوى: <b id="cmdLevelEl">1</b> (+15% قوة لكل مستوى)</p>
-        <button class="btn btn-purple" onclick="upgradeCommand()">ترقية (<span id="cmdCostEl">2500</span>$)</button>
+        <h3>🌾 الأمن الغذائي والمزارع</h3>
+        <p style="color:var(--muted);margin:0">المستوى: <b id="foodLvlEl">1</b> | يرفع الإنتاج</p>
+        <button class="btn btn-green" onclick="upgradeRes('food')">تطوير الغذاء (1800$)</button>
       </div>
       <div class="card">
-        <h3>💾 الحفظ</h3>
-        <button class="btn btn-red" onclick="resetGame()">إعادة ضبط</button>
+        <h3>📦 خطوط إمداد ومؤونة الجيش</h3>
+        <p style="color:var(--muted);margin:0">المستوى: <b id="supplyLvlEl">1</b> | يدعم الدبابات والمسيّرات</p>
+        <button class="btn btn-purple" onclick="upgradeRes('supply')">تطوير المؤونة (2200$)</button>
       </div>
     </div>
   </div>
 
-  <div id="tab-arsenal" class="panel">
-    <h2 style="margin-top:0">الترسانة العسكرية</h2>
-    <div id="arsenalGrid" class="grid"></div>
+  <!-- Satellites & Spies -->
+  <div id="tab-intel" class="panel">
+    <h2 style="margin-top:0">الأقمار الصناعية والجواسيس والعملاء</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🛰️ شبكة الأقمار الصناعية (Lv.<span id="satLvlEl">1</span>)</h3>
+        <p style="color:var(--muted);margin:0">تراقب تحركات التحالفات وتكشف نقاط الضعف.</p>
+        <button class="btn btn-cyan" onclick="upgradeSat()">تطوير الأقمار (3500$)</button>
+      </div>
+      <div class="card">
+        <h3>🕵️ إرسال عميل سري (تخريب إمدادات)</h3>
+        <p style="color:var(--muted);margin:0">يخفض قوة الدولة المحددة بنسبة 22%.</p>
+        <button class="btn btn-purple" onclick="spySabotage()">تنفيذ تخريب (2600$)</button>
+      </div>
+      <div class="card">
+        <h3>🧨 شق تحالف معادٍ</h3>
+        <p style="color:var(--muted);margin:0">يخرج الدولة المحددة من تحالفها المعادي.</p>
+        <button class="btn btn-red" onclick="spySplitBloc()">شق التحالف (4200$)</button>
+      </div>
+    </div>
   </div>
 
-  <div id="tab-mercs" class="panel">
-    <h2 style="margin-top:0">المرتزقة</h2>
-    <div id="mercGrid" class="grid"></div>
+  <!-- Arsenal & Mercenaries -->
+  <div id="tab-arsenal" class="panel">
+    <h2 style="margin-top:0">الترسانة، المرتزقة، وتطوير المعسكر</h2>
+    <div class="grid" id="arsenalGrid"></div>
   </div>
 </div>
 
-<!-- 3D Battle Modal -->
-<div id="battleModal">
-  <div class="battle-box">
-    <div class="battle-hud">
-      <div>⚔️ المعركة: <b id="battleTargetName" style="color:var(--accent)">-</b></div>
-      <div>❤️ صحة العدو: <b id="enemyHpEl" style="color:var(--red)">100%</b></div>
-      <div>🛡️ صحتك: <b id="playerHpEl" style="color:var(--green)">100%</b></div>
-      <button class="btn btn-red" onclick="endBattle(false, true)">انسحاب</button>
+<!-- 3D Modal -->
+<div id="worldModal">
+  <div class="world-box">
+    <div class="world-hud">
+      <div><b id="worldTitle" style="color:var(--accent)">-</b></div>
+      <div id="battleHpBar">❤️ التحالف المعادي: <b id="enemyHpEl" style="color:var(--red)">100%</b> | 🛡️ قواتك: <b id="playerHpEl" style="color:var(--green)">100%</b></div>
+      <button class="btn btn-red" onclick="closeWorld3D(true)">خروج</button>
     </div>
-
-    <div class="mode-bar">
-      <button class="btn btn-green" onclick="switchAvatar('soldier')">🏃 الجندي (3D)</button>
-      <button class="btn btn-gold" onclick="switchAvatar('car')">🚙 قيادة السيارة المدرعة (3D)</button>
-      <button class="btn btn-blue" onclick="airStrike()">✈️ ضربة درون/طيران (F)</button>
+    <div class="mode-bar" id="battleModeBar">
+      <button class="btn btn-green" onclick="switchAvatar('soldier')">🏃 الرئيس/الجندي (V)</button>
+      <button class="btn btn-gold" onclick="switchAvatar('tank')">🚜 الدبابة (V)</button>
+      <button class="btn btn-cyan" id="swarmBtn" onclick="launchDroneSwarm()">🛸 سرب مسيّرات (G)</button>
+      <button class="btn btn-blue" onclick="airStrike()">✈️ قصف جوي (F)</button>
       <button class="btn btn-purple" id="vortexBtn" onclick="triggerVortex3D()">🌀 دوامة 3D (E)</button>
     </div>
-
-    <div id="sceneWrap"></div>
-
-    <div class="controls-hint">
-      <span>الحركة: <b>WASD</b> أو الأسهم | التبديل بين الجندي والسيارة: <b>V</b> | إطلاق النار: <b>Space</b> أو نقر</span>
-      <span>الدوامة: <b>E</b> | ضربة جوية: <b>F</b></span>
+    <div id="sceneWrap">
+      <canvas id="radarCanvas" width="112" height="112"></canvas>
+      <div class="crosshair"></div>
+    </div>
+    <div class="mobile-controls">
+      <div class="touch-pad">
+        <div></div><button class="touch-btn" data-key="w">▲</button><div></div>
+        <button class="touch-btn" data-key="a">◀</button><button class="touch-btn" data-key="s">▼</button><button class="touch-btn" data-key="d">▶</button>
+      </div>
+      <div class="touch-actions">
+        <button class="btn btn-gold" id="fireTouchBtn">🔫 إطلاق نار</button>
+        <button class="btn btn-green" onclick="switchAvatar(avatarMode === 'tank' ? 'soldier' : 'tank')">🔄 تبديل</button>
+        <button class="btn btn-cyan" onclick="launchDroneSwarm()">🛸 سرب</button>
+        <button class="btn btn-purple" onclick="triggerVortex3D()">🌀 دوامة</button>
+        <button class="btn btn-blue" onclick="airStrike()">✈️ قصف</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
+  const BLOCS = [
+    { id: "iron", name: "تكتل الحديد الشرقي", color: "#ef4444" },
+    { id: "cobalt", name: "حلف الشفق الأزرق", color: "#f97316" },
+    { id: "crown", name: "اتحاد التاج الشمالي", color: "#e11d48" },
+    { id: "pact", name: "تحالفك السيادي", color: "#06b6d4" }
+  ];
+
+  const PREFIX = ["جمهورية", "مملكة", "إمارة", "اتحاد", "دوقية", "سلطنة", "إقليم", "أرخبيل"];
+  const ROOTS = ["أورون", "فالدير", "كاليم", "ناريا", "سوليس", "تارون", "ميريد", "زافير", "دورين", "ألتون", "بيلار", "كروث", "لومين", "سيلفا", "فريا", "غارون", "هيلوس", "إيريس", "جولان", "كايرا"];
+
+  function generate100Nations() {
+    const list = [];
+    for (let i = 0; i < 100; i++) {
+      const x = 6 + ((i * 37) % 88) + (((i * 13) % 7) - 3) * 0.4;
+      const y = 10 + ((i * 53) % 80) + (((i * 19) % 5) - 2) * 0.5;
+      const name = i === 0 ? "عاصمة السيادة (01)" : `${PREFIX[i % PREFIX.length]} ${ROOTS[i % ROOTS.length]}-${i + 1}`;
+      const bloc = i === 0 ? "owned" : (i % 7 === 0 ? "ally" : (i % 3 === 0 ? "iron" : (i % 5 === 0 ? "cobalt" : (i % 9 === 0 ? "crown" : "neutral"))));
+      const power = i === 0 ? 120 : 140 + i * 24 + (bloc !== "neutral" && bloc !== "ally" ? 180 : 0);
+      list.push({
+        id: i, name, x: Math.max(4, Math.min(96, x)), y: Math.max(6, Math.min(94, y)),
+        owned: i === 0, bloc, power,
+        oil: 12 + (i % 25), reward: 2200 + i * 350, scanned: i === 0
+      });
+    }
+    return list;
+  }
+
   const defaultState = {
-    money: 6000, oil: 900, oilPrice: 13, oilLevel: 1, cmdLevel: 1, vortexCd: 0,
-    countries: [
-      { id: 0, name: "جمهورية المقر", owned: true, power: 100, oilBonus: 20, reward: 0 },
-      { id: 1, name: "وادي الصحراء", owned: false, power: 220, oilBonus: 20, reward: 4500 },
-      { id: 2, name: "ساحل الشرق", owned: false, power: 420, oilBonus: 30, reward: 9000 },
-      { id: 3, name: "جبال الشمال", owned: false, power: 720, oilBonus: 45, reward: 16000 },
-      { id: 4, name: "إمبراطورية النفط", owned: false, power: 1150, oilBonus: 70, reward: 28000 },
-      { id: 5, name: "القوة العظمى", owned: false, power: 1800, oilBonus: 110, reward: 50000 }
-    ],
+    money: 18000, oil: 1600, oilPrice: 15, water: 1200, food: 1200, supply: 1000, morale: 95,
+    waterLvl: 1, foodLvl: 1, supplyLvl: 1, satLvl: 1, campLvl: 1,
+    vortexCd: 0, swarmCd: 0, selectedId: 1,
+    nations: generate100Nations(),
     units: [
-      { id: "car", name: "سيارة مدرعة", count: 1, level: 1, power: 45, cost: 900, upgCost: 1300 },
-      { id: "fpv", name: "درون في بي إن (FPV/VPN)", count: 2, level: 1, power: 55, cost: 1000, upgCost: 1400 },
-      { id: "drone", name: "طائرة مسيرة", count: 1, level: 1, power: 95, cost: 2200, upgCost: 3000 },
-      { id: "jet", name: "مقاتلة حربية", count: 0, level: 1, power: 190, cost: 5000, upgCost: 6500 }
-    ],
-    mercs: [
-      { id: "m1", name: "كتيبة الصاعقة", count: 0, power: 75, cost: 1600 },
-      { id: "m2", name: "وحدة الحرب السيبرانية", count: 0, power: 180, cost: 4200 }
+      { id: "tank", name: "دبابة قتال حديثة", count: 3, level: 1, power: 110, cost: 1600 },
+      { id: "squad", name: "فصيلة مشاة", count: 3, level: 1, power: 85, cost: 1100 },
+      { id: "drone", name: "سرب مسيّرات", count: 2, level: 1, power: 130, cost: 1800 },
+      { id: "merc", name: "شركة مرتزقة خاصة (PMC)", count: 2, level: 1, power: 175, cost: 2400 }
     ]
   };
 
-  let state = JSON.parse(localStorage.getItem("supremeCmd3DSave")) || defaultState;
-  const save = () => localStorage.setItem("supremeCmd3DSave", JSON.stringify(state));
-  const addLog = (t) => {
-    const d = document.createElement("div");
-    d.textContent = "• " + t;
-    document.getElementById("logBox").prepend(d);
-  };
+  let state = JSON.parse(localStorage.getItem("supremeCmd100Save")) || defaultState;
+  const save = () => localStorage.setItem("supremeCmd100Save", JSON.stringify(state));
+  const addLog = (t) => { const d = document.createElement("div"); d.textContent = "• " + t; document.getElementById("logBox").prepend(d); };
+
+  function blocPower(blocId) {
+    if (!blocId || blocId === "neutral" || blocId === "owned") return 0;
+    return state.nations.filter(n => !n.owned && n.bloc === blocId).reduce((s, n) => s + n.power, 0);
+  }
 
   function calcPower() {
     let p = 0;
     state.units.forEach(u => p += u.count * u.power * (1 + (u.level - 1) * 0.35));
-    state.mercs.forEach(m => p += m.count * m.power);
-    return Math.round(p * (1 + (state.cmdLevel - 1) * 0.15));
-  }
-  function getRank() {
-    if (state.cmdLevel >= 8) return "مشير";
-    if (state.cmdLevel >= 5) return "فريق";
-    if (state.cmdLevel >= 3) return "عقيد";
-    return "نقيب";
-  }
-  function getOilRate() {
-    return Math.round(state.countries.filter(c => c.owned).reduce((s, c) => s + c.oilBonus, 0) * (1 + (state.oilLevel - 1) * 0.4));
+    const supplyFactor = state.supply > 50 ? 1 : 0.65;
+    const moraleFactor = 0.75 + (state.morale / 100) * 0.35;
+    return Math.round(p * supplyFactor * moraleFactor);
   }
 
   function openTab(name, btn) {
@@ -223,73 +374,167 @@
     btn.classList.add("active");
   }
 
-  function renderUI() {
-    document.getElementById("moneyEl").textContent = Math.floor(state.money).toLocaleString();
-    document.getElementById("oilEl").textContent = Math.floor(state.oil).toLocaleString();
-    document.getElementById("oilPriceEl").textContent = state.oilPrice;
-    document.getElementById("powerEl").textContent = calcPower().toLocaleString();
-    document.getElementById("rankEl").textContent = getRank();
-    document.getElementById("oilLevelEl").textContent = state.oilLevel;
-    document.getElementById("oilRateEl").textContent = getOilRate();
-    document.getElementById("oilUpgradeCostEl").textContent = Math.round(1000 * Math.pow(1.6, state.oilLevel - 1)).toLocaleString();
-    document.getElementById("cmdLevelEl").textContent = state.cmdLevel;
-    document.getElementById("cmdCostEl").textContent = Math.round(2500 * Math.pow(1.7, state.cmdLevel - 1)).toLocaleString();
+  function renderAtlasDots() {
+    const box = document.getElementById("atlasBox");
+    box.querySelectorAll(".atlas-dot").forEach(d => d.remove());
+    const q = (document.getElementById("searchNation").value || "").trim();
+    const rel = document.getElementById("filterRelation").value;
 
-    const mapGrid = document.getElementById("mapGrid");
-    mapGrid.innerHTML = "";
-    state.countries.forEach(c => {
-      mapGrid.innerHTML += `
-        <div class="country-card ${c.owned ? 'owned' : ''}">
-          <span class="badge ${c.owned ? 'badge-green' : 'badge-red'}">${c.owned ? 'محتلة' : 'معادية'}</span>
-          <h3 style="margin:4px 0">${c.name}</h3>
-          <p style="color:var(--muted);margin:4px 0">القوة: <b>${c.power}</b> | نفط: <b>+${c.oilBonus}/ث</b></p>
-          ${!c.owned ? `<p style="color:var(--accent);margin:4px 0 10px">غنيمة: <b>${c.reward.toLocaleString()}$</b></p>
-          <button class="btn btn-red" style="width:100%" onclick="startBattle3D(${c.id})">⚔️ هجوم 3D</button>` : `<button class="btn btn-green" style="width:100%" disabled>✔ تحت سيطرتك</button>`}
+    state.nations.forEach(n => {
+      const cls = n.owned ? "owned" : (n.bloc === "pact" || n.bloc === "ally" ? "ally" : (n.bloc === "neutral" ? "neutral" : "bloc"));
+      if (q && !n.name.includes(q)) return;
+      if (rel !== "all" && cls !== rel) return;
+
+      const dot = document.createElement("button");
+      dot.className = `atlas-dot ${cls} ${n.id === state.selectedId ? "selected" : ""}`;
+      dot.style.left = n.x + "%";
+      dot.style.top = n.y + "%";
+      dot.title = `${n.name} — قوة ${n.power}`;
+      dot.onclick = () => { state.selectedId = n.id; save(); renderAtlasDots(); renderDrawer(); };
+      box.appendChild(dot);
+    });
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    const n = state.nations.find(x => x.id === state.selectedId) || state.nations[1];
+    const bPow = blocPower(n.bloc);
+    const totalThreat = n.power + Math.round(bPow * 0.35);
+    const drawer = document.getElementById("targetDrawer");
+    const quickBtn = document.getElementById("quickAttackBtn");
+
+    if (n.owned) {
+      quickBtn.disabled = true;
+      drawer.innerHTML = `<div><b>${n.name}</b> — تحت سيطرتك | نفط +${n.oil}/ث</div><span class="badge badge-green">مضمونة</span>`;
+    } else {
+      quickBtn.disabled = false;
+      const blocLabel = n.bloc === "neutral" ? "محايدة" : (n.bloc === "pact" || n.bloc === "ally" ? "حليفة" : `تحالف معادٍ (${n.bloc})`);
+      drawer.innerHTML = `
+        <div>
+          <b>${n.name}</b> <span class="badge ${n.bloc === 'neutral' ? 'badge-cyan' : 'badge-red'}">${blocLabel}</span>
+          <div style="font-size:0.83rem;color:var(--muted)">
+            قوتها: <b>${n.power}</b> | قوة التحالف: <b>${bPow}</b> | التهديد الفعلي: <b style="color:var(--red)">${totalThreat}</b> | غنيمة: <b style="color:var(--accent)">${n.reward.toLocaleString()}$</b>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-cyan" onclick="recruitAlly(${n.id})">🤝 ضم لتحالفي (3200$)</button>
+          <button class="btn btn-red" onclick="startBattleZone(${n.id})">⚔️ هجوم 3D</button>
+        </div>`;
+    }
+    document.getElementById("presidentStatus").textContent = `الهدف: ${n.name} — قوتك ${calcPower().toLocaleString()} مقابل تهديد ${totalThreat}.`;
+  }
+
+  function recruitAlly(id) {
+    if (state.money < 3200) return addLog("تحتاج 3200$ لضم الدولة لتحالفك.");
+    const n = state.nations.find(x => x.id === id);
+    if (!n || n.owned) return;
+    state.money -= 3200;
+    n.bloc = "pact";
+    addLog(`انضمت ${n.name} إلى تحالفك السيادي!`);
+    save(); renderUI();
+  }
+
+  function renderBlocs() {
+    const grid = document.getElementById("blocsGrid");
+    grid.innerHTML = "";
+    BLOCS.forEach(b => {
+      const count = state.nations.filter(n => !n.owned && n.bloc === b.id).length;
+      const pow = blocPower(b.id);
+      grid.innerHTML += `
+        <div class="card">
+          <div><h3 style="margin:0;color:${b.color}">${b.name}</h3>
+          <p style="color:var(--muted)">عدد الدول: <b>${count}</b> | القوة الإجمالية: <b>${pow.toLocaleString()}</b></p></div>
         </div>`;
     });
+  }
 
-    const ars = document.getElementById("arsenalGrid");
-    ars.innerHTML = "";
+  function renderArsenal() {
+    const grid = document.getElementById("arsenalGrid");
+    grid.innerHTML = "";
     state.units.forEach(u => {
-      const upg = Math.round(u.upgCost * Math.pow(1.5, u.level - 1));
-      ars.innerHTML += `
+      grid.innerHTML += `
         <div class="card">
-          <div><h3>${u.name} <span style="color:var(--accent)">Lv.${u.level}</span></h3>
-          <p style="color:var(--muted)">العدد: <b>${u.count}</b></p></div>
+          <div><h3 style="margin:0">${u.name} <span style="color:var(--accent)">Lv.${u.level}</span></h3>
+          <p style="color:var(--muted)">العدد: <b>${u.count}</b> | قوة الوحدة: <b>${u.power}</b></p></div>
           <div style="display:flex;gap:6px">
             <button class="btn btn-gold" onclick="buyUnit('${u.id}')">شراء (${u.cost}$)</button>
-            <button class="btn btn-blue" onclick="upgUnit('${u.id}')">تطوير (${upg}$)</button>
+            <button class="btn btn-blue" onclick="upgUnit('${u.id}')">تطوير (${u.cost * 2}$)</button>
           </div>
         </div>`;
     });
-
-    const mercs = document.getElementById("mercGrid");
-    mercs.innerHTML = "";
-    state.mercs.forEach(m => {
-      mercs.innerHTML += `
-        <div class="card">
-          <div><h3>${m.name}</h3><p style="color:var(--muted)">العدد: <b>${m.count}</b> | +${m.power} قوة</p></div>
-          <button class="btn btn-green" onclick="buyMerc('${m.id}')">تجنيد (${m.cost}$)</button>
-        </div>`;
-    });
+    const campCost = 3500 * state.campLvl;
+    grid.innerHTML += `
+      <div class="card">
+        <div><h3 style="margin:0">🏰 المعسكر والمدينة 3D (Lv.${state.campLvl})</h3>
+        <p style="color:var(--muted)">توسيع الأسوار والأبراج والمدنيين.</p></div>
+        <button class="btn btn-green" onclick="upgradeCamp()">تطوير المعسكر (${campCost}$)</button>
+      </div>`;
   }
 
-  function sellOil(amt) {
-    const q = amt === "all" ? Math.floor(state.oil) : Math.min(amt, Math.floor(state.oil));
+  function renderUI() {
+    const ownedCount = state.nations.filter(n => n.owned).length;
+    document.getElementById("moneyEl").textContent = Math.floor(state.money).toLocaleString();
+    document.getElementById("oilEl").textContent = Math.floor(state.oil).toLocaleString();
+    document.getElementById("waterEl").textContent = Math.floor(state.water).toLocaleString();
+    document.getElementById("foodEl").textContent = Math.floor(state.food).toLocaleString();
+    document.getElementById("supplyEl").textContent = Math.floor(state.supply).toLocaleString();
+    document.getElementById("moraleEl").textContent = Math.round(state.morale);
+    document.getElementById("ownedCountEl").textContent = ownedCount;
+    document.getElementById("powerEl").textContent = calcPower().toLocaleString();
+    document.getElementById("oilPriceEl").textContent = state.oilPrice;
+    document.getElementById("waterLvlEl").textContent = state.waterLvl;
+    document.getElementById("foodLvlEl").textContent = state.foodLvl;
+    document.getElementById("supplyLvlEl").textContent = state.supplyLvl;
+    document.getElementById("satLvlEl").textContent = state.satLvl;
+
+    renderAtlasDots();
+    renderBlocs();
+    renderArsenal();
+  }
+
+  function sellOilAll() {
+    const q = Math.floor(state.oil);
     if (q <= 0) return;
-    state.oil -= q; state.money += q * state.oilPrice;
-    addLog(`بعت ${q} برميل نفط بسعر ${state.oilPrice}$.`);
+    state.oil = 0; state.money += q * state.oilPrice;
+    addLog(`بعت ${q} برميل نفط مقابل ${(q * state.oilPrice).toLocaleString()}$.`);
     save(); renderUI();
   }
-  function upgradeOil() {
-    const c = Math.round(1000 * Math.pow(1.6, state.oilLevel - 1));
-    if (state.money < c) return;
-    state.money -= c; state.oilLevel++; save(); renderUI();
+  function upgradeRes(type) {
+    const cost = type === "supply" ? 2200 : 1800;
+    if (state.money < cost) return;
+    state.money -= cost;
+    if (type === "water") state.waterLvl++;
+    if (type === "food") state.foodLvl++;
+    if (type === "supply") state.supplyLvl++;
+    addLog(`تم تطوير البنية التحتية (${type}).`);
+    save(); renderUI();
   }
-  function upgradeCommand() {
-    const c = Math.round(2500 * Math.pow(1.7, state.cmdLevel - 1));
-    if (state.money < c) return;
-    state.money -= c; state.cmdLevel++; save(); renderUI();
+  function upgradeSat() {
+    if (state.money < 3500) return;
+    state.money -= 3500; state.satLvl++;
+    addLog(`تم إطلاق قمر صناعي جديد! مستوى الشبكة: ${state.satLvl}.`);
+    save(); renderUI();
+  }
+  function runSatelliteScan() {
+    const enemies = state.nations.filter(n => !n.owned && n.bloc !== "pact" && n.bloc !== "ally");
+    const sample = enemies[Math.floor(Math.random() * enemies.length)];
+    if (sample) addLog(`🛰️ مسح أقمار صناعية (Lv.${state.satLvl}): رصد تحركات لـ ${sample.name} بقوة ${sample.power}.`);
+  }
+  function spySabotage() {
+    if (state.money < 2600) return;
+    const n = state.nations.find(x => x.id === state.selectedId);
+    if (!n || n.owned) return;
+    state.money -= 2600; n.power = Math.max(50, Math.round(n.power * 0.78));
+    addLog(`🕵️ عميلك خرب إمدادات ${n.name} وأضعفها إلى ${n.power}.`);
+    save(); renderUI();
+  }
+  function spySplitBloc() {
+    if (state.money < 4200) return;
+    const n = state.nations.find(x => x.id === state.selectedId);
+    if (!n || n.owned) return;
+    state.money -= 4200; n.bloc = "neutral";
+    addLog(`🧨 نجح عملاؤك في شق تحالف ${n.name} وإخراجها من التكتل المعادي.`);
+    save(); renderUI();
   }
   function buyUnit(id) {
     const u = state.units.find(x => x.id === id);
@@ -298,301 +543,265 @@
   }
   function upgUnit(id) {
     const u = state.units.find(x => x.id === id);
-    const c = Math.round(u.upgCost * Math.pow(1.5, u.level - 1));
+    const c = u.cost * 2;
     if (state.money < c) return;
     state.money -= c; u.level++; save(); renderUI();
   }
-  function buyMerc(id) {
-    const m = state.mercs.find(x => x.id === id);
-    if (state.money < m.cost) return;
-    state.money -= m.cost; m.count++; save(); renderUI();
+  function upgradeCamp() {
+    const c = 3500 * state.campLvl;
+    if (state.money < c || state.campLvl >= 6) return;
+    state.money -= c; state.campLvl++;
+    addLog(`تم تطوير المعسكر إلى المستوى ${state.campLvl}.`);
+    save(); renderUI();
   }
-  function resetGame() {
-    localStorage.removeItem("supremeCmd3DSave");
-    state = JSON.parse(JSON.stringify(defaultState));
-    renderUI();
+  function attackSelected() {
+    const n = state.nations.find(x => x.id === state.selectedId);
+    if (n && !n.owned) startBattleZone(n.id);
   }
 
+  // Economy & Coalition dynamics loop
   setInterval(() => {
-    state.oil += getOilRate();
-    if (Math.random() < 0.35) state.oilPrice = Math.max(8, Math.min(28, state.oilPrice + Math.floor(Math.random() * 5) - 2));
+    const ownedOil = state.nations.filter(n => n.owned).reduce((s, n) => s + n.oil, 0);
+    state.oil += ownedOil * 0.25;
+    state.water += state.waterLvl * 18;
+    state.food += state.foodLvl * 18;
+    state.supply += state.supplyLvl * 14;
+    const need = 10 + state.units.reduce((s, u) => s + u.count, 0) * 0.6;
+    state.food = Math.max(0, state.food - need * 0.5);
+    state.water = Math.max(0, state.water - need * 0.4);
+    state.morale = (state.food > 50 && state.water > 50) ? Math.min(100, state.morale + 0.5) : Math.max(25, state.morale - 1.5);
+    if (Math.random() < 0.2) state.oilPrice = Math.max(9, Math.min(28, state.oilPrice + Math.floor(Math.random() * 5) - 2));
     if (state.vortexCd > 0) state.vortexCd--;
-    const vb = document.getElementById("vortexBtn");
-    if (vb) {
-      vb.disabled = state.vortexCd > 0;
-      vb.textContent = state.vortexCd > 0 ? `🌀 الدوامة (${state.vortexCd}ث)` : "🌀 دوامة 3D (E)";
-    }
+    if (state.swarmCd > 0) state.swarmCd--;
     save();
     document.getElementById("moneyEl").textContent = Math.floor(state.money).toLocaleString();
     document.getElementById("oilEl").textContent = Math.floor(state.oil).toLocaleString();
-    document.getElementById("oilPriceEl").textContent = state.oilPrice;
-  }, 1000);
+    document.getElementById("waterEl").textContent = Math.floor(state.water).toLocaleString();
+    document.getElementById("foodEl").textContent = Math.floor(state.food).toLocaleString();
+    document.getElementById("supplyEl").textContent = Math.floor(state.supply).toLocaleString();
+    document.getElementById("moraleEl").textContent = Math.round(state.morale);
+  }, 2000);
 
-  // ================= THREE.JS 3D BATTLE =================
-  let scene, camera, renderer, animId, battleActive = false;
-  let avatarMode = "soldier"; // soldier | car
-  let soldierMesh, carMesh, droneMesh, vortexMesh;
-  let enemies3D = [], bullets3D = [], vortexTimer = 0;
-  let targetCountry = null, enemyHp = 100, enemyMaxHp = 100, playerHp = 100, playerMaxHp = 100;
+  // ================= THREE.JS 3D CAMP & BATTLE =================
+  let scene, camera, renderer, animId, worldActive = false, worldMode = "battle", avatarMode = "soldier";
+  let soldierRig, tankMesh, vortexMesh, allies = [], enemies = [], civs = [], friendlyDrones = [], enemyDrones = [], bullets = [];
+  let vortexTimer = 0, fireCooldown = 0, walkPhase = 0, targetNation = null, enemyHp = 100, enemyMaxHp = 100, playerHp = 100, playerMaxHp = 100;
   let keys = {};
 
   window.addEventListener("keydown", e => {
     keys[e.key.toLowerCase()] = true;
-    if (!battleActive) return;
-    if (e.key.toLowerCase() === "v") switchAvatar(avatarMode === "soldier" ? "car" : "soldier");
+    if (!worldActive) return;
+    if (e.key.toLowerCase() === "v") switchAvatar(avatarMode === "soldier" ? "tank" : "soldier");
     if (e.key.toLowerCase() === "e") triggerVortex3D();
     if (e.key.toLowerCase() === "f") airStrike();
+    if (e.key.toLowerCase() === "g") launchDroneSwarm();
     if (e.key === " ") { e.preventDefault(); shoot3D(); }
   });
   window.addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
 
-  function switchAvatar(mode) {
-    avatarMode = mode;
-    if (!soldierMesh || !carMesh) return;
-    soldierMesh.visible = mode === "soldier";
-    carMesh.visible = mode === "car";
+  document.querySelectorAll(".touch-btn").forEach(btn => {
+    const k = btn.dataset.key;
+    btn.addEventListener("pointerdown", e => { e.preventDefault(); keys[k] = true; });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => keys[k] = false));
+  });
+
+  let fireHold = null;
+  const fireBtn = document.getElementById("fireTouchBtn");
+  fireBtn.addEventListener("pointerdown", e => { e.preventDefault(); shoot3D(); fireHold = setInterval(shoot3D, 180); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => fireBtn.addEventListener(ev, () => clearInterval(fireHold)));
+
+  function switchAvatar(m) { avatarMode = m; if (!soldierRig || !tankMesh) return; soldierRig.root.visible = m === "soldier"; tankMesh.visible = m === "tank"; }
+
+  function createSoldier(cHex = 0x2f5233) {
+    const root = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: cHex, roughness: 0.75 });
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.92, 0.38), mat); torso.position.y = 1.25;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), new THREE.MeshStandardMaterial({ color: 0xd9a074 })); head.position.y = 2.02;
+    const leftLeg = new THREE.Group(); leftLeg.position.set(-0.2, 0.82, 0);
+    const lM = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.82, 0.28), mat); lM.position.y = -0.41; leftLeg.add(lM);
+    const rightLeg = new THREE.Group(); rightLeg.position.set(0.2, 0.82, 0);
+    const rM = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.82, 0.28), mat); rM.position.y = -0.41; rightLeg.add(rM);
+    const gun = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 1.05), new THREE.MeshStandardMaterial({ color: 0x0f172a })); gun.position.set(0.28, 1.4, -0.58);
+    root.add(torso, head, leftLeg, rightLeg, gun);
+    return { root, leftLeg, rightLeg };
   }
 
-  function createSoldier() {
+  function createTank(cHex = 0x3f6212) {
     const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.8, 0.6), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
-    body.position.y = 0.9;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }));
-    head.position.y = 2.2;
-    const gun = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 1.4), new THREE.MeshStandardMaterial({ color: 0x111827 }));
-    gun.position.set(0.55, 1.3, -0.7);
-    g.add(body, head, gun);
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.2, 5.2), new THREE.MeshStandardMaterial({ color: cHex })); hull.position.y = 1.0;
+    const turret = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 2.5), new THREE.MeshStandardMaterial({ color: 0x1f2937 })); turret.position.set(0, 2.0, 0.2);
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.2, 8), new THREE.MeshStandardMaterial({ color: 0x0f172a })); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 2.0, -2.2);
+    g.add(hull, turret, barrel); return g;
+  }
+
+  function createDrone(cHex) {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.35, 1.4), new THREE.MeshStandardMaterial({ color: cHex })));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.12, 0.2), new THREE.MeshStandardMaterial({ color: 0x111827 })));
     return g;
   }
 
-  function createCar() {
-    const g = new THREE.Group();
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.1, 3.8), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
-    hull.position.y = 0.9;
-    const turret = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.6, 1.6), new THREE.MeshStandardMaterial({ color: 0x1d4ed8 }));
-    turret.position.y = 1.7;
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-    barrel.rotation.x = Math.PI / 2;
-    barrel.position.set(0, 1.7, -2.1);
-    const wheelGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.45, 12);
-    wheelGeo.rotateZ(Math.PI / 2);
-    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111 });
-    [[-1.2, 0.55, -1.3], [1.2, 0.55, -1.3], [-1.2, 0.55, 1.3], [1.2, 0.55, 1.3]].forEach(p => {
-      const w = new THREE.Mesh(wheelGeo, wheelMat);
-      w.position.set(...p);
-      g.add(w);
-    });
-    g.add(hull, turret, barrel);
-    return g;
-  }
-
-  function startBattle3D(id) {
-    targetCountry = state.countries.find(c => c.id === id);
-    enemyMaxHp = targetCountry.power; enemyHp = enemyMaxHp;
-    playerMaxHp = Math.max(220, calcPower() * 1.2); playerHp = playerMaxHp;
-    document.getElementById("battleTargetName").textContent = targetCountry.name;
-    document.getElementById("battleModal").classList.add("open");
-
+  function initScene(skyHex, groundHex) {
     const wrap = document.getElementById("sceneWrap");
-    wrap.innerHTML = "";
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x16222e);
-    scene.fog = new THREE.Fog(0x16222e, 35, 110);
+    wrap.querySelectorAll("canvas:not(#radarCanvas)").forEach(e => e.remove());
+    scene = new THREE.Scene(); scene.background = new THREE.Color(skyHex); scene.fog = new THREE.FogExp2(skyHex, 0.0075);
+    camera = new THREE.PerspectiveCamera(62, wrap.clientWidth / wrap.clientHeight, 0.1, 250);
+    renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    wrap.insertBefore(renderer.domElement, wrap.firstChild);
+    scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x334155, 1.0));
+    const sun = new THREE.DirectionalLight(0xfff7ed, 1.4); sun.position.set(35, 55, 25); scene.add(sun);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: groundHex })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
 
-    camera = new THREE.PerspectiveCamera(60, wrap.clientWidth / wrap.clientHeight, 0.1, 200);
-    renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-    wrap.appendChild(renderer.domElement);
+    soldierRig = createSoldier(0x2f5233); tankMesh = createTank(0x3f6212); tankMesh.visible = false;
+    scene.add(soldierRig.root, tankMesh); switchAvatar("soldier");
+    vortexMesh = new THREE.Mesh(new THREE.ConeGeometry(9, 17, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true }));
+    vortexMesh.visible = false; scene.add(vortexMesh);
+    allies = []; enemies = []; civs = []; friendlyDrones = []; enemyDrones = []; bullets = [];
+  }
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.1));
-    const dir = new THREE.DirectionalLight(0xfff1d6, 1.3);
-    dir.position.set(20, 35, 15);
-    scene.add(dir);
-
-    // Desert / Battleground
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({ color: 0x5c5346 }));
-    ground.rotation.x = -Math.PI / 2;
-    scene.add(ground);
-
-    // Cover buildings
-    for (let i = 0; i < 10; i++) {
-      const b = new THREE.Mesh(
-        new THREE.BoxGeometry(4 + Math.random() * 4, 3 + Math.random() * 7, 4 + Math.random() * 4),
-        new THREE.MeshStandardMaterial({ color: 0x374151 })
-      );
-      b.position.set((Math.random() - 0.5) * 70, 2, (Math.random() - 0.5) * 70);
-      scene.add(b);
+  function openCamp3D() {
+    worldMode = "camp";
+    document.getElementById("worldTitle").textContent = `🏰 المعسكر والمدينة الحية (Lv.${state.campLvl})`;
+    document.getElementById("battleHpBar").style.display = "none";
+    document.getElementById("battleModeBar").style.display = "none";
+    document.getElementById("worldModal").classList.add("open");
+    initScene(0x38bdf8, 0x4d7c0f);
+    for (let i = 0; i < 4 + state.campLvl * 2; i++) {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(7, 4 + state.campLvl * 0.6, 6), new THREE.MeshStandardMaterial({ color: 0xd6cfc2 }));
+      h.position.set((i % 2 === 0 ? -1 : 1) * (18 + (i % 3) * 12), 2.5, -35 + i * 11); scene.add(h);
     }
-
-    soldierMesh = createSoldier();
-    carMesh = createCar();
-    carMesh.visible = false;
-    scene.add(soldierMesh, carMesh);
-
-    // Friendly Drone
-    droneMesh = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 2.2), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
-    droneMesh.position.set(0, 11, 0);
-    scene.add(droneMesh);
-
-    // Vortex 3D Cone
-    vortexMesh = new THREE.Mesh(
-      new THREE.ConeGeometry(7, 14, 24, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: 0.85 })
-    );
-    vortexMesh.visible = false;
-    scene.add(vortexMesh);
-
-    enemies3D = []; bullets3D = []; vortexTimer = 0;
-    for (let i = 0; i < 8; i++) {
-      const eMesh = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 2.2), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
-      eMesh.position.set((Math.random() - 0.5) * 55, 1.1, -15 - Math.random() * 35);
-      scene.add(eMesh);
-      enemies3D.push({ mesh: eMesh, hp: 50 + targetCountry.power * 0.08 });
+    for (let i = 0; i < 14 + state.campLvl * 3; i++) {
+      const c = createSoldier(0x0ea5e9); c.root.scale.setScalar(0.85);
+      c.root.position.set((Math.random() - 0.5) * 60, 0, (Math.random() - 0.5) * 60);
+      scene.add(c.root); civs.push({ rig: c, dir: Math.random() * 6.28, phase: Math.random() * 6 });
     }
+    worldActive = true; loop3D();
+  }
 
+  function startBattleZone(id) {
+    targetNation = state.nations.find(n => n.id === id);
+    if (!targetNation || targetNation.owned) return;
+    worldMode = "battle";
+    const threat = targetNation.power + Math.round(blocPower(targetNation.bloc) * 0.35);
+    enemyMaxHp = threat; enemyHp = threat;
+    playerMaxHp = Math.max(280, calcPower() * 1.2); playerHp = playerMaxHp;
+    state.supply = Math.max(0, state.supply - 80);
+    document.getElementById("worldTitle").textContent = `⚔️ اشتباك: ${targetNation.name}`;
+    document.getElementById("battleHpBar").style.display = "block";
+    document.getElementById("battleModeBar").style.display = "flex";
+    document.getElementById("worldModal").classList.add("open");
+    initScene(0x64748b, 0x78716c);
+
+    for (let i = 0; i < 5; i++) { const s = createSoldier(0x16a34a); s.root.position.set(-10 + i * 5, 0, 14); scene.add(s.root); allies.push({ rig: s, phase: i }); }
+    for (let i = 0; i < 7; i++) { const e = createSoldier(0x991b1b); e.root.position.set((Math.random() - 0.5) * 65, 0, -25 - Math.random() * 35); scene.add(e.root); enemies.push({ type: "soldier", rig: e, hp: 70, phase: i }); }
+    for (let i = 0; i < 3; i++) { const et = createTank(0x7f1d1d); et.position.set(-22 + i * 22, 0, -48); scene.add(et); enemies.push({ type: "tank", mesh: et, hp: 180 }); }
+    spawnDrones(4, 3);
     renderer.domElement.onclick = shoot3D;
-    battleActive = true;
-    loop3D();
+    worldActive = true; loop3D();
   }
 
-  function getActiveAvatar() { return avatarMode === "car" ? carMesh : soldierMesh; }
-
+  function spawnDrones(f, e) {
+    for (let i = 0; i < f; i++) { const m = createDrone(0x22d3ee); m.position.set(0, 14 + i, 10); scene.add(m); friendlyDrones.push({ mesh: m, angle: i * 1.4 }); }
+    for (let i = 0; i < e; i++) { const m = createDrone(0xf43f5e); m.position.set(0, 15 + i, -35); scene.add(m); enemyDrones.push({ mesh: m, angle: i * 2.1, hp: 60 }); }
+  }
+  function launchDroneSwarm() {
+    if (!worldActive || worldMode !== "battle" || state.swarmCd > 0) return;
+    state.swarmCd = 7; spawnDrones(5, 2); enemyHp = Math.max(0, enemyHp - (65 + calcPower() * 0.06));
+    addLog("🛸 تم إطلاق سرب مسيّرات للاشتباك الجوي والهجوم!");
+  }
+  function getAvatar() { return avatarMode === "tank" ? tankMesh : soldierRig.root; }
   function shoot3D() {
-    if (!battleActive) return;
-    const av = getActiveAvatar();
+    if (!worldActive || worldMode !== "battle" || fireCooldown > 0) return;
+    fireCooldown = avatarMode === "tank" ? 13 : 8;
+    const av = getAvatar();
     const dir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y);
-    const bullet = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
-    bullet.position.copy(av.position).add(new THREE.Vector3(0, 1.5, 0));
-    scene.add(bullet);
-    bullets3D.push({ mesh: bullet, vel: dir.multiplyScalar(1.8), life: 90 });
+    const b = new THREE.Mesh(new THREE.SphereGeometry(avatarMode === "tank" ? 0.5 : 0.28, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    b.position.copy(av.position).add(new THREE.Vector3(0, 1.6, 0)).addScaledVector(dir, 2.2);
+    scene.add(b); bullets.push({ mesh: b, vel: dir.multiplyScalar(2.3), life: 90, dmg: avatarMode === "tank" ? 95 : 42 });
   }
-
   function airStrike() {
-    if (!battleActive) return;
-    const av = getActiveAvatar();
-    const targetPos = av.position.clone().add(new THREE.Vector3(0, 0, -16));
-    enemyHp = Math.max(0, enemyHp - (25 + calcPower() * 0.05));
-    enemies3D.forEach(en => {
-      if (en.mesh.position.distanceTo(targetPos) < 16) {
-        en.mesh.position.set((Math.random() - 0.5) * 55, 1.1, -20 - Math.random() * 30);
-      }
-    });
-    addLog("تم تنفيذ ضربة جوية/درون في ساحة المعركة 3D!");
+    if (!worldActive || worldMode !== "battle") return;
+    const av = getAvatar(); const t = av.position.clone().add(new THREE.Vector3(0, 0, -18));
+    enemyHp = Math.max(0, enemyHp - (45 + calcPower() * 0.06));
+    enemies.forEach(en => { const p = en.type === "tank" ? en.mesh.position : en.rig.root.position; if (p.distanceTo(t) < 20) p.set((Math.random() - 0.5) * 65, 0, -40); });
+  }
+  function triggerVortex3D() {
+    if (!worldActive || worldMode !== "battle" || state.vortexCd > 0) return;
+    state.vortexCd = 8; vortexTimer = 180;
+    const av = getAvatar(); vortexMesh.position.set(av.position.x, 8.5, av.position.z - 16); vortexMesh.visible = true;
   }
 
-  function triggerVortex3D() {
-    if (!battleActive || state.vortexCd > 0) return;
-    state.vortexCd = 8;
-    vortexTimer = 180;
-    const av = getActiveAvatar();
-    vortexMesh.position.set(av.position.x, 7, av.position.z - 14);
-    vortexMesh.visible = true;
-    addLog("تم تفعيل دوامة 3D لسحب وتدمير الأعداء!");
+  function drawRadar(av) {
+    const rc = document.getElementById("radarCanvas").getContext("2d");
+    rc.clearRect(0, 0, 112, 112); rc.strokeStyle = "rgba(148,163,184,0.35)"; rc.beginPath(); rc.arc(56, 56, 48, 0, Math.PI * 2); rc.stroke();
+    rc.fillStyle = "#10b981"; rc.beginPath(); rc.arc(56 + av.position.x * 0.5, 56 + av.position.z * 0.5, 4, 0, Math.PI * 2); rc.fill();
+    rc.fillStyle = "#ef4444";
+    enemies.forEach(en => { const p = en.type === "tank" ? en.mesh.position : en.rig.root.position; rc.beginPath(); rc.arc(56 + p.x * 0.5, 56 + p.z * 0.5, 3, 0, Math.PI * 2); rc.fill(); });
   }
 
   function loop3D() {
-    if (!battleActive) return;
-    animId = requestAnimationFrame(loop3D);
+    if (!worldActive) return; animId = requestAnimationFrame(loop3D);
+    if (fireCooldown > 0) fireCooldown--;
+    const av = getAvatar(); const speed = avatarMode === "tank" ? 0.5 : 0.31; let moving = false;
+    if (keys["arrowleft"] || keys["a"]) av.rotation.y += 0.048;
+    if (keys["arrowright"] || keys["d"]) av.rotation.y -= 0.048;
+    if (keys["arrowup"] || keys["w"]) { av.position.x -= Math.sin(av.rotation.y) * speed; av.position.z -= Math.cos(av.rotation.y) * speed; moving = true; }
+    if (keys["arrowdown"] || keys["s"]) { av.position.x += Math.sin(av.rotation.y) * speed; av.position.z += Math.cos(av.rotation.y) * speed; moving = true; }
+    if (avatarMode === "soldier" && moving) { walkPhase += 0.24; soldierRig.leftLeg.rotation.x = Math.sin(walkPhase) * 0.7; soldierRig.rightLeg.rotation.x = -Math.sin(walkPhase) * 0.7; }
+    const other = avatarMode === "tank" ? soldierRig.root : tankMesh; other.position.set(av.position.x, 0, av.position.z); other.rotation.copy(av.rotation);
+    const camOff = new THREE.Vector3(0, avatarMode === "tank" ? 9.5 : 6.4, avatarMode === "tank" ? 16 : 11).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y);
+    camera.position.lerp(av.position.clone().add(camOff), 0.12); camera.lookAt(av.position.x, 2.2, av.position.z - 6);
 
-    const av = getActiveAvatar();
-    const speed = avatarMode === "car" ? 0.45 : 0.28;
-    if (keys["arrowleft"] || keys["a"]) av.rotation.y += 0.045;
-    if (keys["arrowright"] || keys["d"]) av.rotation.y -= 0.045;
-    if (keys["arrowup"] || keys["w"]) {
-      av.position.x -= Math.sin(av.rotation.y) * speed;
-      av.position.z -= Math.cos(av.rotation.y) * speed;
-    }
-    if (keys["arrowdown"] || keys["s"]) {
-      av.position.x += Math.sin(av.rotation.y) * speed;
-      av.position.z += Math.cos(av.rotation.y) * speed;
-    }
-
-    // Sync inactive avatar position
-    const other = avatarMode === "car" ? soldierMesh : carMesh;
-    other.position.copy(av.position);
-    other.rotation.copy(av.rotation);
-
-    // Third-person camera
-    const camOffset = new THREE.Vector3(0, 9, 15).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y);
-    camera.position.lerp(av.position.clone().add(camOffset), 0.12);
-    camera.lookAt(av.position.x, 2, av.position.z - 6);
-
-    // Drone orbit
-    const t = performance.now() * 0.002;
-    droneMesh.position.set(av.position.x + Math.cos(t) * 10, 11, av.position.z + Math.sin(t) * 10);
-
-    // Vortex physics
-    if (vortexTimer > 0) {
-      vortexTimer--;
-      vortexMesh.rotation.y += 0.22;
-      enemies3D.forEach(en => {
-        const d = en.mesh.position.distanceTo(vortexMesh.position);
-        if (d < 22) {
-          en.mesh.position.lerp(vortexMesh.position, 0.05);
-          enemyHp = Math.max(0, enemyHp - 0.35);
-        }
-      });
-      if (vortexTimer === 0) vortexMesh.visible = false;
+    if (worldMode === "camp") {
+      civs.forEach(c => { c.rig.root.position.x += Math.sin(c.dir) * 0.08; c.rig.root.position.z += Math.cos(c.dir) * 0.08; c.phase += 0.2; c.rig.leftLeg.rotation.x = Math.sin(c.phase) * 0.6; c.rig.rightLeg.rotation.x = -Math.sin(c.phase) * 0.6; if (Math.abs(c.rig.root.position.x) > 70) c.dir += Math.PI; });
+      renderer.render(scene, camera); return;
     }
 
-    // Bullets
-    for (let i = bullets3D.length - 1; i >= 0; i--) {
-      const b = bullets3D[i];
-      b.mesh.position.add(b.vel);
-      b.life--;
-      let hit = false;
-      enemies3D.forEach(en => {
-        if (b.mesh.position.distanceTo(en.mesh.position) < 2.6) {
-          en.hp -= 35;
-          enemyHp = Math.max(0, enemyHp - 14);
-          hit = true;
-          if (en.hp <= 0) {
-            en.hp = 50 + targetCountry.power * 0.08;
-            en.mesh.position.set((Math.random() - 0.5) * 55, 1.1, -20 - Math.random() * 30);
-          }
-        }
-      });
-      if (hit || b.life <= 0) {
-        scene.remove(b.mesh);
-        bullets3D.splice(i, 1);
-      }
-    }
-
-    // Enemies AI
-    enemies3D.forEach(en => {
-      const dir = av.position.clone().sub(en.mesh.position).setY(0).normalize();
-      en.mesh.position.add(dir.multiplyScalar(0.08));
-      if (en.mesh.position.distanceTo(av.position) < 2.6) {
-        playerHp = Math.max(0, playerHp - 0.45);
-      }
+    friendlyDrones.forEach(fd => { fd.angle += 0.03; fd.mesh.position.set(av.position.x + Math.cos(fd.angle) * 16, 14, av.position.z + Math.sin(fd.angle) * 16); });
+    enemyDrones.forEach((ed, i) => {
+      ed.angle -= 0.025; ed.mesh.position.set(Math.cos(ed.angle) * 30, 15, -28 + Math.sin(ed.angle) * 18);
+      const fd = friendlyDrones[i % friendlyDrones.length];
+      if (fd && fd.mesh.position.distanceTo(ed.mesh.position) < 9) { ed.hp -= 1.3; enemyHp = Math.max(0, enemyHp - 0.18); if (ed.hp <= 0) { ed.hp = 60; ed.mesh.position.set(0, 16, -55); } }
     });
 
-    enemyHp = Math.max(0, enemyHp - calcPower() * 0.002);
-    playerHp = Math.max(0, playerHp - targetCountry.power * 0.0018);
+    if (vortexTimer > 0) { vortexTimer--; vortexMesh.rotation.y += 0.25; enemies.forEach(en => { const p = en.type === "tank" ? en.mesh.position : en.rig.root.position; if (p.distanceTo(vortexMesh.position) < 25) { p.lerp(vortexMesh.position, 0.05); enemyHp = Math.max(0, enemyHp - 0.35); } }); if (!vortexTimer) vortexMesh.visible = false; }
 
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i]; b.mesh.position.add(b.vel); b.life--; let hit = false;
+      enemies.forEach(en => { const p = en.type === "tank" ? en.mesh.position : en.rig.root.position; if (b.mesh.position.distanceTo(p.clone().add(new THREE.Vector3(0, 1.5, 0))) < 3.2) { en.hp -= b.dmg; enemyHp = Math.max(0, enemyHp - b.dmg * 0.5); hit = true; if (en.hp <= 0) { en.hp = 80; p.set((Math.random() - 0.5) * 65, 0, -40); } } });
+      if (hit || b.life <= 0) { scene.remove(b.mesh); bullets.splice(i, 1); }
+    }
+
+    enemies.forEach(en => {
+      const p = en.type === "tank" ? en.mesh.position : en.rig.root.position;
+      const d = av.position.clone().sub(p).setY(0); const dist = d.length() || 1;
+      p.addScaledVector(d.normalize(), en.type === "tank" ? 0.065 : 0.1);
+      if (en.type === "soldier") { en.rig.root.rotation.y = Math.atan2(-d.x, -d.z); en.phase += 0.17; en.rig.leftLeg.rotation.x = Math.sin(en.phase) * 0.6; en.rig.rightLeg.rotation.x = -Math.sin(en.phase) * 0.6; }
+      if (dist < 4) playerHp = Math.max(0, playerHp - (en.type === "tank" ? 0.7 : 0.35));
+    });
+
+    enemyHp = Math.max(0, enemyHp - calcPower() * 0.0025);
+    playerHp = Math.max(0, playerHp - (enemyMaxHp * 0.0012));
     document.getElementById("enemyHpEl").textContent = Math.ceil((enemyHp / enemyMaxHp) * 100) + "%";
     document.getElementById("playerHpEl").textContent = Math.ceil((playerHp / playerMaxHp) * 100) + "%";
+    drawRadar(av); renderer.render(scene, camera);
 
-    renderer.render(scene, camera);
-    if (enemyHp <= 0) return endBattle(true, false);
-    if (playerHp <= 0) return endBattle(false, false);
+    if (enemyHp <= 0) return finishBattle(true);
+    if (playerHp <= 0) return finishBattle(false);
   }
 
-  function endBattle(won, retreated) {
-    battleActive = false;
-    cancelAnimationFrame(animId);
-    document.getElementById("battleModal").classList.remove("open");
-    if (won && targetCountry) {
-      targetCountry.owned = true;
-      state.money += targetCountry.reward;
-      addLog(`🎉 انتصرت واحتليت ${targetCountry.name} في معركة 3D!`);
-    } else if (retreated) {
-      addLog(`انسحبت من معركة ${targetCountry.name}.`);
-    } else {
-      addLog(`هزيمة في ${targetCountry.name}! طوّر جيشك وحاول مجدداً.`);
+  function finishBattle(won) {
+    worldActive = false; cancelAnimationFrame(animId); clearInterval(fireHold);
+    document.getElementById("worldModal").classList.remove("open");
+    if (won && targetNation) {
+      targetNation.owned = true; state.money += targetNation.reward;
+      addLog(`🎉 ضممت ${targetNation.name} إلى سيادتك! غنيمة ${targetNation.reward.toLocaleString()}$.`);
+    } else if (targetNation) {
+      addLog(`تراجع/خسارة في ${targetNation.name}. استخدم الأقمار والجواسيس أو انضم لتحالف.`);
     }
     save(); renderUI();
   }
+  function closeWorld3D() { worldActive = false; cancelAnimationFrame(animId); clearInterval(fireHold); document.getElementById("worldModal").classList.remove("open"); }
 
   renderUI();
 </script>
